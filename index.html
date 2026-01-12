@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio mit Wort-Highlighting und Div-Modulen</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+            padding-bottom: 150px;
+        }
+        .header-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .audio-player-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            text-align: center;
+        }
+        audio {
+            width: 100%;
+            border-radius: 10px;
+        }
+        #textDisplay {
+            border: 1px solid #ccc;
+            padding: 15px;
+            min-height: 100px;
+            font-size: 1.2em;
+            white-space: normal;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+        .word-pair {
+            display: inline-block;
+            margin: 0 10px 15px 0;
+            vertical-align: top;
+            line-height: 1.5;
+            cursor: pointer;
+        }
+        .current-word {
+            background-color: #add8e6;
+            font-weight: bold;
+            border-radius: 4px;
+            padding: 2px 5px;
+        }
+        .vietnamese-word, .german-translation {
+            display: block;
+            padding: 2px;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .toggle-btn, .speed-btn {
+            padding: 8px 15px;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+        .toggle-btn:hover, .speed-btn:hover {
+            background-color: #e0e0e0;
+        }
+        .toggle-btn.active, .speed-btn.active {
+            background-color: #add8e6;
+            border-color: #7db8d1;
+        }
+        .player-fixed-bottom {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 800px;
+            background-color: #fff;
+            padding: 15px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            border-top: 1px solid #ccc;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+        }
+        .player-controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <img src="Header.png" alt="Ein dekoratives Bild für den Header." class="header-image">
+
+    
+
+
+
+    
+    <div id="textDisplay">
+        <style>font-color: blue; </style>
+
+
+
+        
+<div class="word-pair" data-start-time="1360" data-end-time="1960">
+    <span class="german-translation">Wie</span>
+    <span class="vietnamese-word">How</span>
+</div>
+<div class="word-pair" data-start-time="1960" data-end-time="2120">
+    <span class="german-translation">ist</span>
+    <span class="vietnamese-word">is</span>
+</div>
+<div class="word-pair" data-start-time="2120" data-end-time="2280">
+    <span class="german-translation">dein</span>
+    <span class="vietnamese-word">your</span>
+</div>
+<div class="word-pair" data-start-time="2280" data-end-time="2760">
+    <span class="german-translation">täglicher</span>
+    <span class="vietnamese-word">more daily</span>
+</div>
+<div class="word-pair" data-start-time="2760" data-end-time="3300">
+    <span class="german-translation">Essensplan,</span>
+    <span class="vietnamese-word">meal plan,</span>
+</div>
+<div class="word-pair" data-start-time="3440" data-end-time="3720">
+    <span class="german-translation">Jasmin?</span>
+    <span class="vietnamese-word">Jasmine?</span>
+</div> <br>
+<div class="word-pair" data-start-time="4540" data-end-time="5140">
+    <span class="german-translation">Also,</span>
+    <span class="vietnamese-word">So,</span>
+</div>
+<div class="word-pair" data-start-time="5660" data-end-time="6140">
+    <span class="german-translation">morgens</span>
+    <span class="vietnamese-word">morning</span>
+</div>
+<div class="word-pair" data-start-time="6140" data-end-time="6400">
+    <span class="german-translation">zum</span>
+    <span class="vietnamese-word">for the</span>
+</div>
+<div class="word-pair" data-start-time="6400" data-end-time="6960">
+    <span class="german-translation">Frühstück</span>
+    <span class="vietnamese-word">Breakfast</span>
+</div>
+<div class="word-pair" data-start-time="6960" data-end-time="7280">
+    <span class="german-translation">esse</span>
+    <span class="vietnamese-word">eat</span>
+</div>
+<div class="word-pair" data-start-time="7280" data-end-time="7440">
+    <span class="german-translation">ich</span>
+    <span class="vietnamese-word">I</span>
+</div>
+<div class="word-pair" data-start-time="7440" data-end-time="7880">
+    <span class="german-translation">meistens</span>
+    <span class="vietnamese-word">mostly</span>
+</div>
+<div class="word-pair" data-start-time="7880" data-end-time="8119">
+    <span class="german-translation">nichts.</span>
+    <span class="vietnamese-word">nothing.</span>
+</div> <br>
+<div class="word-pair" data-start-time="8700" data-end-time="8860">
+    <span class="german-translation">Ich</span>
+    <span class="vietnamese-word">I</span>
+</div>
+<div class="word-pair" data-start-time="8860" data-end-time="9120">
+    <span class="german-translation">trinke</span>
+    <span class="vietnamese-word">drink</span>
+</div>
+<div class="word-pair" data-start-time="9120" data-end-time="9340">
+    <span class="german-translation">nur</span>
+    <span class="vietnamese-word">only</span>
+</div>
+<div class="word-pair" data-start-time="9340" data-end-time="9720">
+    <span class="german-translation">Tee.</span>
+    <span class="vietnamese-word">Tea.</span>
+</div> <br>
+<div class="word-pair" data-start-time="10400" data-end-time="10640">
+    <span class="german-translation">In</span>
+    <span class="vietnamese-word">In</span>
+</div>
+<div class="word-pair" data-start-time="10640" data-end-time="10760">
+    <span class="german-translation">der</span>
+    <span class="vietnamese-word">the</span>
+</div>
+<div class="word-pair" data-start-time="10760" data-end-time="11000">
+    <span class="german-translation">großen</span>
+    <span class="vietnamese-word">big</span>
+</div>
+<div class="word-pair" data-start-time="11000" data-end-time="11480">
+    <span class="german-translation">Pause</span>
+    <span class="vietnamese-word">pause</span>
+</div>
+<div class="word-pair" data-start-time="11480" data-end-time="12040">
+    <span class="german-translation">esse</span>
+    <span class="vietnamese-word">eat</span>
+</div>
+<div class="word-pair" data-start-time="12040" data-end-time="12180">
+    <span class="german-translation">ich</span>
+    <span class="vietnamese-word">I</span>
+</div>
+<div class="word-pair" data-start-time="12180" data-end-time="12280">
+    <span class="german-translation">dann</span>
+    <span class="vietnamese-word">then</span>
+</div>
+<div class="word-pair" data-start-time="12280" data-end-time="12440">
+    <span class="german-translation">ein</span>
+    <span class="vietnamese-word">a</span>
+</div>
+<div class="word-pair" data-start-time="12440" data-end-time="12800">
+    <span class="german-translation">Brot.</span>
+    <span class="vietnamese-word">Bread.</span>
+</div> <br>
+<div class="word-pair" data-start-time="13220" data-end-time="13380">
+    <span class="german-translation">Am</span>
+    <span class="vietnamese-word">On</span>
+</div>
+<div class="word-pair" data-start-time="13380" data-end-time="13700">
+    <span class="german-translation">liebsten</span>
+    <span class="vietnamese-word">favorite</span>
+</div>
+<div class="word-pair" data-start-time="13700" data-end-time="13880">
+    <span class="german-translation">mit</span>
+    <span class="vietnamese-word">with</span>
+</div>
+<div class="word-pair" data-start-time="13880" data-end-time="14280">
+    <span class="german-translation">Käse.</span>
+    <span class="vietnamese-word">Cheese.</span>
+</div> <br>
+<div class="word-pair" data-start-time="14600" data-end-time="14960">
+    <span class="german-translation">Manchmal</span>
+    <span class="vietnamese-word">Sometimes</span>
+</div>
+<div class="word-pair" data-start-time="14960" data-end-time="15260">
+    <span class="german-translation">esse</span>
+    <span class="vietnamese-word">eat</span>
+</div>
+<div class="word-pair" data-start-time="15260" data-end-time="15400">
+    <span class="german-translation">ich</span>
+    <span class="vietnamese-word">I</span>
+</div>
+<div class="word-pair" data-start-time="15400" data-end-time="15500">
+    <span class="german-translation">auch</span>
+    <span class="vietnamese-word">also</span>
+</div>
+<div class="word-pair" data-start-time="15500" data-end-time="15720">
+    <span class="german-translation">einen</span>
+    <span class="vietnamese-word">a</span>
+</div>
+<div class="word-pair" data-start-time="15720" data-end-time="16059">
+    <span class="german-translation">Apfel.</span>
+    <span class="vietnamese-word">Apple.</span>
+</div> <br>
+<div class="word-pair" data-start-time="16860" data-end-time="17080">
+    <span class="german-translation">Zum</span>
+    <span class="vietnamese-word">For the</span>
+</div>
+<div class="word-pair" data-start-time="17080" data-end-time="17740">
+    <span class="german-translation">Mittagessen</span>
+    <span class="vietnamese-word">Lunch</span>
+</div>
+<div class="word-pair" data-start-time="17740" data-end-time="18040">
+    <span class="german-translation">bin</span>
+    <span class="vietnamese-word">am</span>
+</div>
+<div class="word-pair" data-start-time="18040" data-end-time="18160">
+    <span class="german-translation">ich</span>
+    <span class="vietnamese-word">I</span>
+</div>
+<div class="word-pair" data-start-time="18160" data-end-time="18360">
+    <span class="german-translation">allein</span>
+    <span class="vietnamese-word">alone</span>
+</div>
+<div class="word-pair" data-start-time="18360" data-end-time="18600">
+    <span class="german-translation">zu</span>
+    <span class="vietnamese-word">to</span>
+</div>
+<div class="word-pair" data-start-time="18600" data-end-time="18820">
+    <span class="german-translation">Hause.</span>
+    <span class="vietnamese-word">home.</span>
+</div> <br>
+<div class="word-pair" data-start-time="19420" data-end-time="19720">
+    <span class="german-translation">Dann</span>
+    <span class="vietnamese-word">Then</span>
+</div>
+<div class="word-pair" data-start-time="19720" data-end-time="20040">
+    <span class="german-translation">mache</span>
+    <span class="vietnamese-word">make</span>
+</div>
+<div class="word-pair" data-start-time="20040" data-end-time="20220">
+    <span class="german-translation">ich</span>
+    <span class="vietnamese-word">I</span>
+</div>
+<div class="word-pair" data-start-time="20220" data-end-time="20400">
+    <span class="german-translation">eine</span>
+    <span class="vietnamese-word">one</span>
+</div>
+<div class="word-pair" data-start-time="20400" data-end-time="20740">
+    <span class="german-translation">Pizza</span>
+    <span class="vietnamese-word">pizza</span>
+</div>
+<div class="word-pair" data-start-time="20740" data-end-time="21260">
+    <span class="german-translation">oder</span>
+    <span class="vietnamese-word">or</span>
+</div>
+<div class="word-pair" data-start-time="21260" data-end-time="22200">
+    <span class="german-translation">Frühlingsrollen</span>
+    <span class="vietnamese-word">Spring rolls</span>
+</div>
+<div class="word-pair" data-start-time="22200" data-end-time="22400">
+    <span class="german-translation">oder</span>
+    <span class="vietnamese-word">or</span>
+</div>
+<div class="word-pair" data-start-time="22400" data-end-time="22780">
+    <span class="german-translation">sowas</span>
+    <span class="vietnamese-word">like this</span>
+</div>
+<div class="word-pair" data-start-time="22780" data-end-time="22900">
+    <span class="german-translation">in</span>
+    <span class="vietnamese-word">in</span>
+</div>
+<div class="word-pair" data-start-time="22900" data-end-time="22980">
+    <span class="german-translation">der</span>
+    <span class="vietnamese-word">the</span>
+</div>
+<div class="word-pair" data-start-time="22980" data-end-time="23480">
+    <span class="german-translation">Mikrowelle.</span>
+    <span class="vietnamese-word">Microwave.</span>
+</div> <br>
+<div class="word-pair" data-start-time="24220" data-end-time="24820">
+    <span class="german-translation">Zweimal</span>
+    <span class="vietnamese-word">Twice</span>
+</div>
+<div class="word-pair" data-start-time="24820" data-end-time="25120">
+    <span class="german-translation">pro</span>
+    <span class="vietnamese-word">per</span>
+</div>
+<div class="word-pair" data-start-time="25120" data-end-time="25440">
+    <span class="german-translation">Woche</span>
+    <span class="vietnamese-word">Week</span>
+</div>
+<div class="word-pair" data-start-time="25440" data-end-time="25880">
+    <span class="german-translation">esse</span>
+    <span class="vietnamese-word">eat</span>
+</div>
+<div class="word-pair" data-start-time="25880" data-end-time="26040">
+    <span class="german-translation">ich</span>
+    <span class="vietnamese-word">I</span>
+</div>
+<div class="word-pair" data-start-time="26040" data-end-time="26180">
+    <span class="german-translation">in</span>
+    <span class="vietnamese-word">in</span>
+</div>
+<div class="word-pair" data-start-time="26180" data-end-time="26300">
+    <span class="german-translation">der</span>
+    <span class="vietnamese-word">the</span>
+</div>
+<div class="word-pair" data-start-time="26300" data-end-time="26660">
+    <span class="german-translation">Kantine.</span>
+    <span class="vietnamese-word">Canteen.</span>
+</div> <br>
+<div class="word-pair" data-start-time="27280" data-end-time="27460">
+    <span class="german-translation">Das</span>
+    <span class="vietnamese-word">The</span>
+</div>
+<div class="word-pair" data-start-time="27460" data-end-time="27680">
+    <span class="german-translation">schmeckt</span>
+    <span class="vietnamese-word">tastes</span>
+</div>
+<div class="word-pair" data-start-time="27680" data-end-time="27820">
+    <span class="german-translation">mir</span>
+    <span class="vietnamese-word">me</span>
+</div>
+<div class="word-pair" data-start-time="27820" data-end-time="28200">
+    <span class="german-translation">meistens</span>
+    <span class="vietnamese-word">mostly</span>
+</div>
+<div class="word-pair" data-start-time="28200" data-end-time="28360">
+    <span class="german-translation">ganz</span>
+    <span class="vietnamese-word">quite</span>
+</div>
+<div class="word-pair" data-start-time="28360" data-end-time="28640">
+    <span class="german-translation">gut.</span>
+    <span class="vietnamese-word">good.</span>
+</div> <br>
+<div class="word-pair" data-start-time="28640" data-end-time="29560">
+    <span class="german-translation">Zum</span>
+    <span class="vietnamese-word">For the</span>
+</div>
+<div class="word-pair" data-start-time="29560" data-end-time="30240">
+    <span class="german-translation">Abendessen</span>
+    <span class="vietnamese-word">Dinner</span>
+</div>
+<div class="word-pair" data-start-time="30240" data-end-time="30520">
+    <span class="german-translation">ist</span>
+    <span class="vietnamese-word">is</span>
+</div>
+<div class="word-pair" data-start-time="30520" data-end-time="30760">
+    <span class="german-translation">meine</span>
+    <span class="vietnamese-word">mine</span>
+</div>
+<div class="word-pair" data-start-time="30760" data-end-time="30980">
+    <span class="german-translation">Mutter</span>
+    <span class="vietnamese-word">Mother</span>
+</div>
+<div class="word-pair" data-start-time="30980" data-end-time="31240">
+    <span class="german-translation">auch</span>
+    <span class="vietnamese-word">also</span>
+</div>
+<div class="word-pair" data-start-time="31240" data-end-time="31460">
+    <span class="german-translation">da.</span>
+    <span class="vietnamese-word">there.</span>
+</div> <br>
+<div class="word-pair" data-start-time="31940" data-end-time="32220">
+    <span class="german-translation">Dann</span>
+    <span class="vietnamese-word">Then</span>
+</div>
+<div class="word-pair" data-start-time="32220" data-end-time="32420">
+    <span class="german-translation">essen</span>
+    <span class="vietnamese-word">eat</span>
+</div>
+<div class="word-pair" data-start-time="32420" data-end-time="32580">
+    <span class="german-translation">wir</span>
+    <span class="vietnamese-word">we</span>
+</div>
+<div class="word-pair" data-start-time="32580" data-end-time="32940">
+    <span class="german-translation">zusammen.</span>
+    <span class="vietnamese-word">together.</span>
+</div> <br>
+<div class="word-pair" data-start-time="33840" data-end-time="33900">
+    <span class="german-translation">Wir</span>
+    <span class="vietnamese-word">We</span>
+</div>
+<div class="word-pair" data-start-time="33900" data-end-time="34140">
+    <span class="german-translation">essen</span>
+    <span class="vietnamese-word">eat</span>
+</div>
+<div class="word-pair" data-start-time="34140" data-end-time="34540">
+    <span class="german-translation">Brot</span>
+    <span class="vietnamese-word">Bread</span>
+</div>
+<div class="word-pair" data-start-time="34540" data-end-time="34680">
+    <span class="german-translation">mit</span>
+    <span class="vietnamese-word">with</span>
+</div>
+<div class="word-pair" data-start-time="34680" data-end-time="35160">
+    <span class="german-translation">Käse,</span>
+    <span class="vietnamese-word">Cheese,</span>
+</div>
+<div class="word-pair" data-start-time="35680" data-end-time="35880">
+    <span class="german-translation">Wurst</span>
+    <span class="vietnamese-word">Sausage</span>
+</div>
+<div class="word-pair" data-start-time="35880" data-end-time="36100">
+    <span class="german-translation">oder</span>
+    <span class="vietnamese-word">or</span>
+</div>
+<div class="word-pair" data-start-time="36100" data-end-time="36480">
+    <span class="german-translation">Schinken</span>
+    <span class="vietnamese-word">Ham</span>
+</div>
+<div class="word-pair" data-start-time="36480" data-end-time="37120">
+    <span class="german-translation">und</span>
+    <span class="vietnamese-word">and</span>
+</div>
+<div class="word-pair" data-start-time="37120" data-end-time="37360">
+    <span class="german-translation">einen</span>
+    <span class="vietnamese-word">a</span>
+</div>
+<div class="word-pair" data-start-time="37360" data-end-time="37860">
+    <span class="german-translation">Salat.</span>
+    <span class="vietnamese-word">Lettuce.</span>
+</div> <br>
+<div class="word-pair" data-start-time="38460" data-end-time="38800">
+    <span class="german-translation">Und</span>
+    <span class="vietnamese-word">And</span>
+</div>
+<div class="word-pair" data-start-time="38800" data-end-time="39480">
+    <span class="german-translation">zwischendurch?</span>
+    <span class="vietnamese-word">in between?</span>
+</div> <br>
+<div class="word-pair" data-start-time="40600" data-end-time="40860">
+    <span class="german-translation">Naja,</span>
+    <span class="vietnamese-word">Oh well,</span>
+</div>
+<div class="word-pair" data-start-time="41400" data-end-time="41480">
+    <span class="german-translation">ich</span>
+    <span class="vietnamese-word">I</span>
+</div>
+<div class="word-pair" data-start-time="41480" data-end-time="41660">
+    <span class="german-translation">mag</span>
+    <span class="vietnamese-word">likes</span>
+</div>
+<div class="word-pair" data-start-time="41660" data-end-time="42320">
+    <span class="german-translation">Süßigkeiten,</span>
+    <span class="vietnamese-word">Sweets,</span>
+</div>
+<div class="word-pair" data-start-time="42840" data-end-time="43380">
+    <span class="german-translation">Schokolade</span>
+    <span class="vietnamese-word">Chocolate</span>
+</div>
+<div class="word-pair" data-start-time="43380" data-end-time="43660">
+    <span class="german-translation">und</span>
+    <span class="vietnamese-word">and</span>
+</div>
+<div class="word-pair" data-start-time="43660" data-end-time="43840">
+    <span class="german-translation">noch</span>
+    <span class="vietnamese-word">still</span>
+</div>
+<div class="word-pair" data-start-time="43840" data-end-time="44020">
+    <span class="german-translation">lieber</span>
+    <span class="vietnamese-word">Dear</span>
+</div>
+<div class="word-pair" data-start-time="44020" data-end-time="44780">
+    <span class="german-translation">Gummibärchen.</span>
+    <span class="vietnamese-word">Gummy bears.</span>
+</div> <br>
+<div class="word-pair" data-start-time="45220" data-end-time="45680">
+    <span class="german-translation">Sowas</span>
+    <span class="vietnamese-word">Like this</span>
+</div>
+<div class="word-pair" data-start-time="45680" data-end-time="45940">
+    <span class="german-translation">esse</span>
+    <span class="vietnamese-word">eat</span>
+</div>
+<div class="word-pair" data-start-time="45940" data-end-time="46100">
+    <span class="german-translation">ich</span>
+    <span class="vietnamese-word">I</span>
+</div>
+<div class="word-pair" data-start-time="46100" data-end-time="46780">
+    <span class="german-translation">nachmittags.</span>
+    <span class="vietnamese-word">afternoon.</span>
+</div> <br>
+<div class="word-pair" data-start-time="47260" data-end-time="47360">
+    <span class="german-translation">Und</span>
+    <span class="vietnamese-word">And</span>
+</div>
+<div class="word-pair" data-start-time="47360" data-end-time="47800">
+    <span class="german-translation">abends</span>
+    <span class="vietnamese-word">at evening</span>
+</div>
+<div class="word-pair" data-start-time="47800" data-end-time="48000">
+    <span class="german-translation">beim</span>
+    <span class="vietnamese-word">at the</span>
+</div>
+<div class="word-pair" data-start-time="48000" data-end-time="48540">
+    <span class="german-translation">Fernsehen</span>
+    <span class="vietnamese-word">TV</span>
+</div>
+<div class="word-pair" data-start-time="48540" data-end-time="48900">
+    <span class="german-translation">esse</span>
+    <span class="vietnamese-word">eat</span>
+</div>
+<div class="word-pair" data-start-time="48900" data-end-time="49060">
+    <span class="german-translation">ich</span>
+    <span class="vietnamese-word">I</span>
+</div>
+<div class="word-pair" data-start-time="49060" data-end-time="49240">
+    <span class="german-translation">gerne</span>
+    <span class="vietnamese-word">gladly</span>
+</div>
+<div class="word-pair" data-start-time="49240" data-end-time="49640">
+    <span class="german-translation">Chips</span>
+    <span class="vietnamese-word">Chips</span>
+</div>
+<div class="word-pair" data-start-time="49640" data-end-time="49860">
+    <span class="german-translation">und</span>
+    <span class="vietnamese-word">and</span>
+</div>
+<div class="word-pair" data-start-time="49860" data-end-time="50140">
+    <span class="german-translation">trinke</span>
+    <span class="vietnamese-word">drink</span>
+</div>
+<div class="word-pair" data-start-time="50140" data-end-time="50340">
+    <span class="german-translation">eine</span>
+    <span class="vietnamese-word">one</span>
+</div>
+<div class="word-pair" data-start-time="50340" data-end-time="50660">
+    <span class="german-translation">Cola.</span>
+    <span class="vietnamese-word">Cola.</span>
+</div> <br>
+<div class="word-pair" data-start-time="51600" data-end-time="51840">
+    <span class="german-translation">Und</span>
+    <span class="vietnamese-word">And</span>
+</div>
+<div class="word-pair" data-start-time="51840" data-end-time="51980">
+    <span class="german-translation">am</span>
+    <span class="vietnamese-word">on</span>
+</div>
+<div class="word-pair" data-start-time="51980" data-end-time="52520">
+    <span class="german-translation">Wochenende?</span>
+    <span class="vietnamese-word">Weekend?</span>
+</div> <br>
+<div class="word-pair" data-start-time="53140" data-end-time="53580">
+    <span class="german-translation">Am</span>
+    <span class="vietnamese-word">On</span>
+</div>
+<div class="word-pair" data-start-time="53580" data-end-time="54200">
+    <span class="german-translation">Wochenende</span>
+    <span class="vietnamese-word">weekend</span>
+</div>
+<div class="word-pair" data-start-time="54200" data-end-time="54620">
+    <span class="german-translation">ist</span>
+    <span class="vietnamese-word">is</span>
+</div>
+<div class="word-pair" data-start-time="54620" data-end-time="54820">
+    <span class="german-translation">es</span>
+    <span class="vietnamese-word">it</span>
+</div>
+<div class="word-pair" data-start-time="54820" data-end-time="55080">
+    <span class="german-translation">anders.</span>
+    <span class="vietnamese-word">different.</span>
+</div> <br>
+<div class="word-pair" data-start-time="55080" data-end-time="55860">
+    <span class="german-translation">Da</span>
+    <span class="vietnamese-word">There</span>
+</div>
+<div class="word-pair" data-start-time="55860" data-end-time="56380">
+    <span class="german-translation">frühstücken</span>
+    <span class="vietnamese-word">have breakfast</span>
+</div>
+<div class="word-pair" data-start-time="56380" data-end-time="56540">
+    <span class="german-translation">wir</span>
+    <span class="vietnamese-word">we</span>
+</div>
+<div class="word-pair" data-start-time="56540" data-end-time="56920">
+    <span class="german-translation">zusammen.</span>
+    <span class="vietnamese-word">together.</span>
+</div> <br>
+<div class="word-pair" data-start-time="57360" data-end-time="57400">
+    <span class="german-translation">So</span>
+    <span class="vietnamese-word">So</span>
+</div>
+<div class="word-pair" data-start-time="57400" data-end-time="57760">
+    <span class="german-translation">zwischen</span>
+    <span class="vietnamese-word">between</span>
+</div>
+<div class="word-pair" data-start-time="57760" data-end-time="58340">
+    <span class="german-translation">9</span>
+    <span class="vietnamese-word">9</span>
+</div>
+<div class="word-pair" data-start-time="58340" data-end-time="58540">
+    <span class="german-translation">und</span>
+    <span class="vietnamese-word">and</span>
+</div>
+<div class="word-pair" data-start-time="58540" data-end-time="58760">
+    <span class="german-translation">10</span>
+    <span class="vietnamese-word">10</span>
+</div>
+<div class="word-pair" data-start-time="58760" data-end-time="59040">
+    <span class="german-translation">Uhr.</span>
+    <span class="vietnamese-word">Clock.</span>
+</div> <br>
+<div class="word-pair" data-start-time="59700" data-end-time="59960">
+    <span class="german-translation">Von</span>
+    <span class="vietnamese-word">From</span>
+</div>
+<div class="word-pair" data-start-time="59960" data-end-time="60140">
+    <span class="german-translation">mir</span>
+    <span class="vietnamese-word">me</span>
+</div>
+<div class="word-pair" data-start-time="60140" data-end-time="60480">
+    <span class="german-translation">aus</span>
+    <span class="vietnamese-word">out of</span>
+</div>
+<div class="word-pair" data-start-time="60480" data-end-time="60780">
+    <span class="german-translation">lieber</span>
+    <span class="vietnamese-word">Dear</span>
+</div>
+<div class="word-pair" data-start-time="60780" data-end-time="61140">
+    <span class="german-translation">später</span>
+    <span class="vietnamese-word">later</span>
+</div>
+<div class="word-pair" data-start-time="61140" data-end-time="61360">
+    <span class="german-translation">als</span>
+    <span class="vietnamese-word">as</span>
+</div>
+<div class="word-pair" data-start-time="61360" data-end-time="61600">
+    <span class="german-translation">früher.</span>
+    <span class="vietnamese-word">earlier.</span>
+</div> <br>
+<div class="word-pair" data-start-time="62580" data-end-time="62880">
+    <span class="german-translation">Dann</span>
+    <span class="vietnamese-word">Then</span>
+</div>
+<div class="word-pair" data-start-time="62880" data-end-time="63200">
+    <span class="german-translation">kaufen</span>
+    <span class="vietnamese-word">buy</span>
+</div>
+<div class="word-pair" data-start-time="63200" data-end-time="63380">
+    <span class="german-translation">wir</span>
+    <span class="vietnamese-word">we</span>
+</div>
+<div class="word-pair" data-start-time="63380" data-end-time="63800">
+    <span class="german-translation">Brötchen</span>
+    <span class="vietnamese-word">Bread rolls</span>
+</div>
+<div class="word-pair" data-start-time="63800" data-end-time="64000">
+    <span class="german-translation">beim</span>
+    <span class="vietnamese-word">at the</span>
+</div>
+<div class="word-pair" data-start-time="64000" data-end-time="64280">
+    <span class="german-translation">Bäcker</span>
+    <span class="vietnamese-word">Baker</span>
+</div>
+<div class="word-pair" data-start-time="64280" data-end-time="64620">
+    <span class="german-translation">und</span>
+    <span class="vietnamese-word">and</span>
+</div>
+<div class="word-pair" data-start-time="64620" data-end-time="65060">
+    <span class="german-translation">frühstücken</span>
+    <span class="vietnamese-word">have breakfast</span>
+</div>
+<div class="word-pair" data-start-time="65060" data-end-time="65300">
+    <span class="german-translation">ganz</span>
+    <span class="vietnamese-word">quite</span>
+</div>
+<div class="word-pair" data-start-time="65300" data-end-time="65800">
+    <span class="german-translation">gemütlich.</span>
+    <span class="vietnamese-word">cozy.</span>
+</div> <br>
+<div class="word-pair" data-start-time="66360" data-end-time="66500">
+    <span class="german-translation">Wir</span>
+    <span class="vietnamese-word">We</span>
+</div>
+<div class="word-pair" data-start-time="66500" data-end-time="66720">
+    <span class="german-translation">hören</span>
+    <span class="vietnamese-word">hear</span>
+</div>
+<div class="word-pair" data-start-time="66720" data-end-time="67120">
+    <span class="german-translation">Musik</span>
+    <span class="vietnamese-word">Music</span>
+</div>
+<div class="word-pair" data-start-time="67120" data-end-time="67540">
+    <span class="german-translation">und</span>
+    <span class="vietnamese-word">and</span>
+</div>
+<div class="word-pair" data-start-time="67540" data-end-time="68060">
+    <span class="german-translation">lesen</span>
+    <span class="vietnamese-word">read</span>
+</div>
+<div class="word-pair" data-start-time="68060" data-end-time="68400">
+    <span class="german-translation">oder</span>
+    <span class="vietnamese-word">or</span>
+</div>
+<div class="word-pair" data-start-time="68400" data-end-time="68620">
+    <span class="german-translation">wir</span>
+    <span class="vietnamese-word">we</span>
+</div>
+<div class="word-pair" data-start-time="68620" data-end-time="68840">
+    <span class="german-translation">reden.</span>
+    <span class="vietnamese-word">talk.</span>
+</div> <br>
+<div class="word-pair" data-start-time="69460" data-end-time="69680">
+    <span class="german-translation">Zum</span>
+    <span class="vietnamese-word">For the</span>
+</div>
+<div class="word-pair" data-start-time="69680" data-end-time="70320">
+    <span class="german-translation">Mittagessen</span>
+    <span class="vietnamese-word">Lunch</span>
+</div>
+<div class="word-pair" data-start-time="70320" data-end-time="70680">
+    <span class="german-translation">haben</span>
+    <span class="vietnamese-word">have</span>
+</div>
+<div class="word-pair" data-start-time="70680" data-end-time="70820">
+    <span class="german-translation">wir</span>
+    <span class="vietnamese-word">we</span>
+</div>
+<div class="word-pair" data-start-time="70820" data-end-time="70940">
+    <span class="german-translation">dann</span>
+    <span class="vietnamese-word">then</span>
+</div>
+<div class="word-pair" data-start-time="70940" data-end-time="71160">
+    <span class="german-translation">kein</span>
+    <span class="vietnamese-word">no</span>
+</div>
+<div class="word-pair" data-start-time="71160" data-end-time="71420">
+    <span class="german-translation">Hunger.</span>
+    <span class="vietnamese-word">Hunger.</span>
+</div> <br>
+<div class="word-pair" data-start-time="72320" data-end-time="72880">
+    <span class="german-translation">Abends</span>
+    <span class="vietnamese-word">At evening</span>
+</div>
+<div class="word-pair" data-start-time="72880" data-end-time="73220">
+    <span class="german-translation">kochen</span>
+    <span class="vietnamese-word">cook</span>
+</div>
+<div class="word-pair" data-start-time="73220" data-end-time="73340">
+    <span class="german-translation">wir</span>
+    <span class="vietnamese-word">we</span>
+</div>
+<div class="word-pair" data-start-time="73340" data-end-time="73700">
+    <span class="german-translation">zusammen.</span>
+    <span class="vietnamese-word">together.</span>
+</div> <br>
+<div class="word-pair" data-start-time="74300" data-end-time="74700">
+    <span class="german-translation">Manchmal</span>
+    <span class="vietnamese-word">Sometimes</span>
+</div>
+<div class="word-pair" data-start-time="74700" data-end-time="75040">
+    <span class="german-translation">kommt</span>
+    <span class="vietnamese-word">comes</span>
+</div>
+<div class="word-pair" data-start-time="75040" data-end-time="75280">
+    <span class="german-translation">meine</span>
+    <span class="vietnamese-word">mine</span>
+</div>
+<div class="word-pair" data-start-time="75280" data-end-time="75740">
+    <span class="german-translation">Freundin.</span>
+    <span class="vietnamese-word">Girlfriend.</span>
+</div> <br>
+<div class="word-pair" data-start-time="76520" data-end-time="77100">
+    <span class="german-translation">Manchmal</span>
+    <span class="vietnamese-word">Sometimes</span>
+</div>
+<div class="word-pair" data-start-time="77100" data-end-time="77500">
+    <span class="german-translation">gehen</span>
+    <span class="vietnamese-word">go</span>
+</div>
+<div class="word-pair" data-start-time="77500" data-end-time="77660">
+    <span class="german-translation">wir</span>
+    <span class="vietnamese-word">we</span>
+</div>
+<div class="word-pair" data-start-time="77660" data-end-time="77800">
+    <span class="german-translation">auch</span>
+    <span class="vietnamese-word">also</span>
+</div>
+<div class="word-pair" data-start-time="77800" data-end-time="77960">
+    <span class="german-translation">in</span>
+    <span class="vietnamese-word">in</span>
+</div>
+<div class="word-pair" data-start-time="77960" data-end-time="78100">
+    <span class="german-translation">ein</span>
+    <span class="vietnamese-word">a</span>
+</div>
+<div class="word-pair" data-start-time="78100" data-end-time="78520">
+    <span class="german-translation">Restaurant.</span>
+    <span class="vietnamese-word">Restaurant.</span>
+</div> <br>
+<div class="word-pair" data-start-time="79060" data-end-time="79220">
+    <span class="german-translation">Ich</span>
+    <span class="vietnamese-word">I</span>
+</div>
+<div class="word-pair" data-start-time="79220" data-end-time="79420">
+    <span class="german-translation">liebe</span>
+    <span class="vietnamese-word">love</span>
+</div>
+<div class="word-pair" data-start-time="79420" data-end-time="79760">
+    <span class="german-translation">Pizza</span>
+    <span class="vietnamese-word">pizza</span>
+</div>
+<div class="word-pair" data-start-time="79760" data-end-time="80000">
+    <span class="german-translation">beim</span>
+    <span class="vietnamese-word">at the</span>
+</div>
+<div class="word-pair" data-start-time="80000" data-end-time="80640">
+    <span class="german-translation">Italiener.</span>
+    <span class="vietnamese-word">Italian.</span>
+</div> <br>
+
+
+
+
+        
+        <div class="player-fixed-bottom">
+        <audio id="audioPlayer" controls>
+            <source src="audio.wav" type="audio/mpeg">
+            Ihr Browser unterstützt das Audio-Element nicht.
+        </audio>
+        <div class="player-controls">
+            <button id="toggleVietnamese" class="toggle-btn active">Vietnamesisch an/aus</button>
+            <button id="toggleGerman" class="toggle-btn active">Deutsch an/aus</button>
+            <button class="speed-btn" data-speed="0.5">0.5x</button>
+            <button class="speed-btn" data-speed="1.0">1.0x</button>
+            <button class="speed-btn" data-speed="1.5">1.5x</button>
+            <button class="speed-btn" data-speed="2.0">2.0x</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const audioPlayer = document.getElementById('audioPlayer');
+            const toggleVietnameseBtn = document.getElementById('toggleVietnamese');
+            const toggleGermanBtn = document.getElementById('toggleGerman');
+            const vietnameseWords = document.querySelectorAll('.vietnamese-word');
+            const germanWords = document.querySelectorAll('.german-translation');
+            const wordPairs = document.querySelectorAll('.word-pair');
+            const speedButtons = document.querySelectorAll('.speed-btn');
+
+            let lastHighlightedWord = null;
+
+            function toggleWords(elements, button) {
+                const isActive = button.classList.toggle('active');
+                elements.forEach(el => {
+                    el.classList.toggle('hidden', !isActive);
+                });
+            }
+
+            toggleVietnameseBtn.addEventListener('click', () => {
+                toggleWords(vietnameseWords, toggleVietnameseBtn);
+            });
+
+            toggleGermanBtn.addEventListener('click', () => {
+                toggleWords(germanWords, toggleGermanBtn);
+            });
+
+            audioPlayer.addEventListener('timeupdate', () => {
+                const currentTime = audioPlayer.currentTime * 1000;
+                
+                let found = false;
+                wordPairs.forEach(pair => {
+                    const startTime = parseInt(pair.dataset.startTime, 10);
+                    const endTime = parseInt(pair.dataset.endTime, 10);
+
+                    if (currentTime >= startTime && currentTime <= endTime) {
+                        if (lastHighlightedWord !== pair) {
+                            if (lastHighlightedWord) {
+                                lastHighlightedWord.classList.remove('current-word');
+                            }
+                            pair.classList.add('current-word');
+                            lastHighlightedWord = pair;
+                            pair.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                        found = true;
+                    }
+                });
+
+                if (!found && lastHighlightedWord) {
+                    lastHighlightedWord.classList.remove('current-word');
+                    lastHighlightedWord = null;
+                }
+            });
+
+            speedButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const speed = parseFloat(button.dataset.speed);
+                    audioPlayer.playbackRate = speed;
+                    
+                    speedButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                });
+            });
+
+            audioPlayer.playbackRate = 1.0;
+            const defaultSpeedButton = document.querySelector('.speed-btn[data-speed="1.0"]');
+            if (defaultSpeedButton) {
+                defaultSpeedButton.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
